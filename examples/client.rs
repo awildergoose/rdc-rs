@@ -18,14 +18,19 @@ where
 
 #[allow(clippy::too_many_lines)]
 fn main() -> anyhow::Result<()> {
+    const STREAM_WIDTH: usize = 1280;
+    const STREAM_HEIGHT: usize = 1024;
+    const WINDOW_WIDTH: usize = 800;
+    const WINDOW_HEIGHT: usize = 600;
+
     let mut rtmp = RTMPClientPlayer::new(
         "localhost",
         "simple_messenger_rtmp",
         "supersecrethash",
-        1280,
-        1024,
-        800,
-        600,
+        STREAM_WIDTH,
+        STREAM_HEIGHT,
+        WINDOW_WIDTH,
+        WINDOW_HEIGHT,
     )?;
     rtmp.begin_stream()?;
 
@@ -36,9 +41,10 @@ fn main() -> anyhow::Result<()> {
             }
 
             match event {
+                #[allow(clippy::cast_precision_loss)]
                 glfw::WindowEvent::CursorPos(x, y) => {
-                    let x = remap::<f64>(x, 0., 800., 0., 1280.);
-                    let y = remap::<f64>(y, 0., 600., 0., 1024.);
+                    let x = remap::<f64>(x, 0., WINDOW_WIDTH as f64, 0., STREAM_WIDTH as f64);
+                    let y = remap::<f64>(y, 0., WINDOW_HEIGHT as f64, 0., STREAM_HEIGHT as f64);
                     #[allow(clippy::cast_possible_truncation)]
                     let packet = C2SPacket::MouseMotion {
                         x: x as i32,
