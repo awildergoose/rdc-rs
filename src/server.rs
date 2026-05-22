@@ -76,6 +76,7 @@ pub fn host_server(
                 let handshaked = AtomicBool::new(false);
                 let mut enigo = Enigo::new(&Settings::default())?;
                 // This is needed on Windows to respect the user's scaling settings.
+                #[cfg(target_os = "windows")]
                 enigo::set_dpi_awareness()
                     .map_err(|()| anyhow::anyhow!("failed to set DPI awareness for enigo"))?;
 
