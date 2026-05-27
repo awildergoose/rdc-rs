@@ -1,7 +1,7 @@
 use std::{
     io::Read,
     net::{TcpListener, TcpStream},
-    sync::{Arc, atomic::AtomicBool},
+    sync::{atomic::AtomicBool, mpsc::Receiver},
 };
 
 use anyhow::Context;
@@ -39,7 +39,7 @@ pub fn host_server(
     host: &str,
     app_name: &str,
     stream_key: &str,
-) -> anyhow::Result<Arc<FfmpegScheduler<ffmpeg_scheduler::Running>>> {
+) -> anyhow::Result<(FfmpegScheduler<ffmpeg_scheduler::Running>, Receiver<()>)> {
     let server = EmbedRtmpServer::new(format!("{host}:1937")).start()?;
 
     let output = server
@@ -108,9 +108,7 @@ pub fn host_server(
             .join();
 
             if let Err(e) = res {
-                eprintln!("enigo thread failed: {e:#?}");
-            } else {
-                println!("enigo thread dead");
+                eprintln!("TCP thread failed: {e:#?}");
             }
 
             if let Err(e) = kill_switch_tx.send(()) {
@@ -119,35 +117,11 @@ pub fn host_server(
         });
     }
 
-    let ffmpeg = Arc::new(
-        FfmpegContext::builder()
-            .input(input)
-            .output(output)
-            .build()?
-            .start()?,
-    );
+    let ffmpeg = FfmpegContext::builder()
+        .input(input)
+        .output(output)
+        .build()?
+        .start()?;
 
-    let ffmpeg_weak = Arc::downgrade(&ffmpeg);
-    std::thread::spawn(move || {
-        if kill_switch_rx.recv().is_ok() {
-            println!("got call to the kill switch");
-
-            // TODO: this always returns None? what the hell
-            match ffmpeg_weak.upgrade() {
-                Some(ff_arc) => match Arc::try_unwrap(ff_arc) {
-                    Ok(scheduler) => {
-                        scheduler.abort();
-                    }
-                    Err(_still_shared) => {
-                        eprintln!("unable to take ownership to abort ffmpeg scheduler");
-                    }
-                },
-                None => {
-                    println!("ffmpeg scheduler already dropped");
-                }
-            }
-        }
-    });
-
-    Ok(ffmpeg)
+    Ok((ffmpeg, kill_switch_rx))
 }
