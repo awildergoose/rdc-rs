@@ -1,0 +1,130 @@
+use enigo::{Button, Direction, Key as EKey};
+use glfw::{Action, Key as GKey, MouseButton};
+
+#[must_use]
+pub const fn map_glfw_action(action: Action) -> Direction {
+    match action {
+        Action::Release => Direction::Release,
+        Action::Press => Direction::Click,
+        Action::Repeat => Direction::Press,
+    }
+}
+
+#[must_use]
+pub const fn map_glfw_mouse_button(mouse_button: MouseButton) -> Button {
+    match mouse_button {
+        MouseButton::Button1 => Button::Left,
+        MouseButton::Button2 => Button::Right,
+        MouseButton::Button3 => Button::Middle,
+        MouseButton::Button4 => Button::Back,
+        MouseButton::Button5 => Button::Forward,
+        MouseButton::Button6 => Button::ScrollUp,
+        MouseButton::Button7 => Button::ScrollDown,
+        MouseButton::Button8 => Button::ScrollLeft,
+    }
+}
+
+#[allow(deprecated)]
+#[must_use]
+pub fn map_glfw_key(key: GKey) -> EKey {
+    match key {
+        GKey::Space => EKey::Space,
+        GKey::Comma => EKey::OEMComma,
+        GKey::Minus => EKey::OEMMinus,
+        GKey::Period => EKey::OEMPeriod,
+        GKey::Num0 => EKey::Num0,
+        GKey::Num1 => EKey::Num1,
+        GKey::Num2 => EKey::Num2,
+        GKey::Num3 => EKey::Num3,
+        GKey::Num4 => EKey::Num4,
+        GKey::Num5 => EKey::Num5,
+        GKey::Num6 => EKey::Num6,
+        GKey::Num7 => EKey::Num7,
+        GKey::Num8 => EKey::Num8,
+        GKey::Num9 => EKey::Num9,
+        GKey::Equal | GKey::KpEqual => EKey::OEMNECEqual,
+        GKey::A => EKey::A,
+        GKey::B => EKey::B,
+        GKey::C => EKey::C,
+        GKey::D => EKey::D,
+        GKey::E => EKey::E,
+        GKey::F => EKey::F,
+        GKey::G => EKey::G,
+        GKey::H => EKey::H,
+        GKey::I => EKey::I,
+        GKey::J => EKey::J,
+        GKey::K => EKey::K,
+        GKey::L => EKey::L,
+        GKey::M => EKey::M,
+        GKey::N => EKey::N,
+        GKey::O => EKey::O,
+        GKey::P => EKey::P,
+        GKey::Q => EKey::Q,
+        GKey::R => EKey::R,
+        GKey::S => EKey::S,
+        GKey::T => EKey::T,
+        GKey::U => EKey::U,
+        GKey::V => EKey::V,
+        GKey::W => EKey::W,
+        GKey::X => EKey::X,
+        GKey::Y => EKey::Y,
+        GKey::Z => EKey::Z,
+        GKey::Escape => EKey::Escape,
+        GKey::Enter | GKey::KpEnter => EKey::Return,
+        GKey::Tab => EKey::Tab,
+        GKey::Backspace => EKey::Backspace,
+        GKey::Insert => EKey::Insert,
+        GKey::Delete => EKey::Delete,
+        GKey::Right => EKey::RightArrow,
+        GKey::Left => EKey::LeftArrow,
+        GKey::Down => EKey::DownArrow,
+        GKey::Up => EKey::UpArrow,
+        GKey::PageUp => EKey::PageUp,
+        GKey::PageDown => EKey::PageDown,
+        GKey::Home => EKey::Home,
+        GKey::End => EKey::End,
+        GKey::CapsLock => EKey::CapsLock,
+        GKey::NumLock => EKey::Numlock,
+        GKey::Pause => EKey::Pause,
+        GKey::F1 => EKey::F1,
+        GKey::F2 => EKey::F2,
+        GKey::F3 => EKey::F3,
+        GKey::F4 => EKey::F4,
+        GKey::F5 => EKey::F5,
+        GKey::F6 => EKey::F6,
+        GKey::F7 => EKey::F7,
+        GKey::F8 => EKey::F8,
+        GKey::F9 => EKey::F9,
+        GKey::F10 => EKey::F10,
+        GKey::F11 => EKey::F11,
+        GKey::F12 => EKey::F12,
+        GKey::F13 => EKey::F13,
+        GKey::F14 => EKey::F14,
+        GKey::F15 => EKey::F15,
+        GKey::F16 => EKey::F16,
+        GKey::F17 => EKey::F17,
+        GKey::F18 => EKey::F18,
+        GKey::F19 => EKey::F19,
+        GKey::F20 => EKey::F20,
+        GKey::F21 => EKey::F21,
+        GKey::F22 => EKey::F22,
+        GKey::F23 => EKey::F23,
+        GKey::F24 => EKey::F24,
+        GKey::KpDecimal => EKey::Decimal,
+        GKey::KpDivide => EKey::Divide,
+        GKey::KpMultiply => EKey::Multiply,
+        GKey::KpSubtract => EKey::Subtract,
+        GKey::KpAdd => EKey::Add,
+        GKey::LeftShift => EKey::LShift,
+        GKey::LeftControl => EKey::LControl,
+        GKey::LeftAlt | GKey::RightAlt => EKey::Alt,
+        GKey::LeftSuper | GKey::RightSuper => EKey::Super,
+        GKey::RightShift => EKey::RShift,
+        GKey::RightControl => EKey::RControl,
+        GKey::Menu => EKey::NavigationMenu,
+        _ => {
+            eprintln!("map_glfw_key({key:?}): unknown key");
+            EKey::None
+        }
+    }
+}
